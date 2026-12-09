@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Semis">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/app.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<title>Minicurso de Física de Semiconductores</title>
+</head>
+<body>
+<header class="barra"><span class="titulo">⚛︎ Física de Semiconductores</span></header>
+<main class="contenedor ancho">
+  <section class="hero">
+    <h1>Minicurso de Física de Semiconductores</h1>
+    <p class="curso">Para preparar el ordinario de Física de Semiconductores (UABC).<br>
+    Basado en <i>Solid State Electronic Devices</i> (Streetman y Banerjee, 7ª ed.). Material de estudio no oficial.</p>
+    <div class="progreso"><i id="avance" style="width:0"></i></div>
+    <div class="chica" id="avanceTxt"></div>
+  </section>
+  <section id="cuenta" class="cuenta"></section>
+
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><b>Lectura</b> con lo importante subrayado y recuadros de <span style="color:var(--rojo)">trampas de examen</span>.</li>
+    <li><b>Actividades</b>: tarjetas, ejemplos paso a paso, cálculos, relacionar y ordenar. Al final de cada sección están las <b>preguntas de la guía del final</b> que le tocan a ese tema, corregidas según el libro (las que la guía traía mal llevan la nota <b>⚠ Ojo con la guía</b>); también entran a los tests y a los ordinarios.</li>
+    <li><b>Test</b> con mayoría de falso/verdadero difíciles. Con <b>80 %</b> se abre la siguiente sección.</li>
+    <li>Al final, dos <b>ordinarios</b>: uno solo de falso o verdadero y otro escrito con cálculos.</li>
+  </ol>
+  <p class="aviso">En el iPad: toca <b>✎ Pizarra</b> (abajo a la derecha) para escribir con el Apple Pencil. El lápiz dibuja y el dedo mueve la hoja; trae calculadora (🧮) y varias hojas por sección. Las pizarras se guardan en el iPad. Para usarlo como app: <b>Compartir → Agregar a pantalla de inicio</b>.</p>
+
+  <div id="secciones"></div>
+
+  <div class="unidad-tit">Exámenes finales</div>
+  <div class="rejilla" id="finales"></div>
+
+  <section class="panel-ajustes">
+    <h2>Ajustes</h2>
+    <label class="interruptor"><input type="checkbox" id="modoLibre"> <span><b>Modo libre</b>: abre todas las secciones y los ordinarios sin aprobar los tests (para repasar rápido antes del examen).</span></label>
+    <div class="fila">
+      <button class="btn" id="exportar" type="button">Exportar progreso</button>
+      <label class="btn" style="cursor:pointer">Importar progreso<input type="file" id="importar" accept="application/json,.json" style="display:none"></label>
+      <button class="btn" id="reiniciar" type="button">Reiniciar progreso</button>
+    </div>
+    <p class="chica">Si entras con tu correo UABC, tu avance (tests, lecturas y ordinarios) se guarda en tu cuenta y lo ves en cualquier aparato; sólo se guarda tu correo, tu nombre y ese avance. Sin entrar, se queda en este navegador y puedes pasarlo a otro con Exportar e Importar.</p>
+  </section>
+</main>
+<script src="assets/core.js"></script>
+<script src="assets/cuenta.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/actividades.js"></script>
+<script src="assets/pizarra.js"></script>
+<script src="assets/paginas.js"></script>
+<script>Paginas.portal();</script>
+</body>
+</html>

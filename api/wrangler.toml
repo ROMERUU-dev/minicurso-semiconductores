@@ -1,0 +1,20 @@
+# API del minicurso (entrar con correo UABC y guardar el avance). Para publicarla:
+#   npx wrangler d1 create minicurso-semis            -> copiar el database_id de abajo
+#   npx wrangler d1 execute minicurso-semis --remote --file schema.sql
+#   npx wrangler deploy
+# GOOGLE_CLIENT_ID es público (no es secreto): sale de Google Cloud, ver ../README.md.
+name = "minicurso-semis-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+routes = [{ pattern = "semis-api.cimasim.online", custom_domain = true }]
+
+[vars]
+GOOGLE_CLIENT_ID = ""
+ORIGENES = "https://romeruu-dev.github.io"
+VOLVER = "https://romeruu-dev.github.io/minicurso-semiconductores/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "minicurso-semis"
+database_id = "bc8e2f07-c303-44a8-8e65-cb871e64fc5d"
