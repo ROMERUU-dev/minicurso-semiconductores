@@ -176,21 +176,27 @@ Preguntas de Miller con figura: `figura: { planos: [{ v: [[x,y,z], …], color: 
 ## registrarVideos(id, lista) — videos de cada sección
 
 `docs/data/videos.js` registra los videos que explican el capítulo del libro
-(teoría y ejemplos resueltos, narrados). Salen arriba de la lectura, con un
-índice de temas que salta al minuto. Los archivos van en `docs/videos/`.
+(teoría y ejemplos resueltos, narrados), **uno por subsección**. Lo genera
+`videos_capitulos/herramientas/partir.py --publicar` (no se edita a mano). En la
+lectura sale un solo reproductor con la lista de videos de la sección; al acabar
+uno sigue el siguiente, y si un video junta varios temas, abajo salen sus minutos.
+Los archivos van en `docs/videos/`.
 
 ```js
 registrarVideos('s02', [
-  { src: 'videos/cap1_parte2.mp4', poster: 'videos/cap1_parte2.jpg', duracion: 352.3,
-    titulo: 'Capítulo 1, parte 2 de 3: crecimiento de cristales (§1.3)',
-    capitulos: [[0, '1.3.1 Del cuarzo al silicio'], [82.5, '1.3.2 El método Czochralski']] }
+  { src: 'videos/cap1_07_czochralski.mp4', poster: 'videos/cap1_07_czochralski.jpg', duracion: 78.9,
+    titulo: "1.3.2 El método Czochralski",
+    capitulos: [[0.0, "1.3.2 El método Czochralski"]] },
+  { src: 'videos/cap1_09_dopaje.mp4', poster: 'videos/cap1_09_dopaje.jpg', duracion: 155.3,
+    titulo: "1.3.4 Dopaje y coeficiente de distribución",
+    capitulos: [[0.0, "1.3.4 Dopaje y coeficiente de distribución"], [55.2, "Ejemplo 1-4: arsénico en Czochralski"]] }
 ]);
 ```
 
 - `capitulos`: `[segundos desde el inicio de ESE archivo, nombre]`, en orden.
 - Cada archivo en H.264 + AAC con `-movflags +faststart` (Safari del iPad) y
-  **menos de 100 MB**, que es lo más que acepta GitHub; mejor ~30 MB partiendo el
-  capítulo por secciones. Póster = un cuadro del video en JPEG.
+  **menos de 100 MB**, que es lo más que acepta GitHub (por subsección quedan de
+  2 a 10 MB). Póster = un cuadro del video en JPEG.
 - El service worker no guarda videos (se ven sólo con internet).
 - `node tools/validar.js` revisa que existan, que pesen menos de 95 MB y que los
   temas vayan en orden dentro de la duración.

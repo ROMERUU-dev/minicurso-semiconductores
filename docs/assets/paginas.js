@@ -109,24 +109,46 @@
   // Videos de la sección: reproductor + índice de temas que salta al minuto.
   function minSeg(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   function bloqueVideos(lista) {
-    const caja = el('section', { class: 'videos' }, [
-      el('div', { class: 'chica', style: 'margin-top:14px;font-weight:700', text: lista.length > 1 ? 'VIDEOS DE ESTA SECCIÓN' : 'VIDEO DE ESTA SECCIÓN' })
+    // Un solo reproductor y la lista de videos de la sección (uno por subsección del libro).
+    const uno = lista.length === 1;
+    const vid = el('video', { controls: '', playsinline: '', preload: 'metadata' });
+    const titulo = el('h3');
+    const temas = el('ol', { class: 'temas-video' });
+    const menu = el('ol', { class: 'lista-videos' });
+    let actual = -1;
+    function reproduce() { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
+    function elegir(i, reproducir) {
+      if (i !== actual) {
+        actual = i;
+        const v = lista[i];
+        vid.poster = v.poster || '';
+        vid.src = v.src;
+        titulo.textContent = v.titulo + (v.duracion ? ' · ' + minSeg(v.duracion) : '');
+        const caps = v.capitulos || [];
+        temas.replaceChildren(...(caps.length > 1 ? caps : []).map(([t, nombre]) => el('li', {}, [
+          el('button', { type: 'button', onclick: () => { vid.currentTime = t; reproduce(); } }, [
+            el('span', { class: 'min', text: minSeg(t) }), ' ' + nombre
+          ])
+        ])));
+        menu.querySelectorAll('button').forEach((b, k) => b.classList.toggle('activo', k === i));
+      }
+      if (reproducir) reproduce();
+    }
+    lista.forEach((v, i) => menu.appendChild(el('li', {}, [
+      el('button', { type: 'button', onclick: () => { elegir(i, true); vid.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }, [
+        el('span', { class: 'num', text: String(i + 1) }),
+        el('span', { class: 'nom', text: v.titulo }),
+        el('span', { class: 'min', text: v.duracion ? minSeg(v.duracion) : '' })
+      ])
+    ])));
+    vid.addEventListener('ended', () => { if (actual + 1 < lista.length) elegir(actual + 1, true); });
+    elegir(0, false);
+    const total = lista.reduce((s, v) => s + (v.duracion || 0), 0);
+    return el('section', { class: 'videos' }, [
+      el('div', { class: 'chica', style: 'margin-top:14px;font-weight:700',
+        text: uno ? 'VIDEO DE ESTA SECCIÓN' : lista.length + ' VIDEOS DE ESTA SECCIÓN · ' + Math.round(total / 60) + ' MIN' }),
+      el('div', { class: 'video-sec' }, [titulo, vid, temas, uno ? null : menu])
     ]);
-    lista.forEach(v => {
-      const vid = el('video', { controls: '', playsinline: '', preload: 'metadata', poster: v.poster, src: v.src,
-        onplay: () => caja.querySelectorAll('video').forEach(o => { if (o !== vid) o.pause(); }) });
-      const temas = el('ol', { class: 'temas-video' }, (v.capitulos || []).map(([t, nombre]) => el('li', {}, [
-        el('button', { type: 'button', onclick: () => { vid.currentTime = t; const p = vid.play(); if (p && p.catch) p.catch(() => {}); } }, [
-          el('span', { class: 'min', text: minSeg(t) }), ' ' + nombre
-        ])
-      ])));
-      caja.appendChild(el('div', { class: 'video-sec' }, [
-        el('h3', { text: v.titulo + (v.duracion ? ' · ' + minSeg(v.duracion) : '') }),
-        vid,
-        temas
-      ]));
-    });
-    return caja;
   }
 
   function pintarSeccion(sec, idx) {

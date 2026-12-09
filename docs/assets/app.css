@@ -293,6 +293,14 @@ body.con-pizarra #pizarra { display: flex; }
 .temas-video button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 5px 6px; cursor: pointer; font-size: .95rem; line-height: 1.35; }
 .temas-video button:active { background: var(--azul-2); }
 @media (hover: hover) { .temas-video button:hover { background: var(--azul-2); } }
+.lista-videos { list-style: none; margin: 8px 0 4px; padding: 8px 0 0; border-top: 1px solid var(--borde); }
+.lista-videos button { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 7px 6px; cursor: pointer; font-size: .95rem; line-height: 1.35; color: inherit; }
+.lista-videos .num { flex: 0 0 1.6em; text-align: right; font-variant-numeric: tabular-nums; color: var(--azul); font-weight: 700; }
+.lista-videos .nom { flex: 1 1 auto; }
+.lista-videos .min { flex: 0 0 auto; font-variant-numeric: tabular-nums; opacity: .7; }
+.lista-videos button.activo { background: var(--azul-2); font-weight: 700; }
+.lista-videos button:active { background: var(--azul-2); }
+@media (hover: hover) { .lista-videos button:hover { background: var(--azul-2); } }
 .temas-video .min { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; color: var(--azul); font-weight: 700; }
 
 /* ---------- Cuenta (entrar con correo UABC) ---------- */
