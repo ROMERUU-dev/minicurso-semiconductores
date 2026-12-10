@@ -117,4 +117,50 @@
       titulo: "Resumen del capítulo 3",
       capitulos: [[0.0, "Resumen del capítulo 3"]] }
   ]);
+  registrarVideos('s07', [
+    { src: 'videos/cap4_01_absorcion.mp4', poster: 'videos/cap4_01_absorcion.jpg', duracion: 294.8,
+      titulo: "4.1 Absorción óptica",
+      capitulos: [[0.0, "Presentación"], [39.7, "4.1 Absorción óptica"], [151.2, "El coeficiente de absorción"]] },
+    { src: 'videos/cap4_02_fotoluminiscencia.mp4', poster: 'videos/cap4_02_fotoluminiscencia.jpg', duracion: 363.6,
+      titulo: "4.2.1 Fotoluminiscencia",
+      capitulos: [[0.0, "4.2 Luminiscencia"], [49.0, "4.2.1 Fotoluminiscencia"], [202.0, "Ejemplo 4-1: absorción y emisión en arseniuro de galio"]] },
+    { src: 'videos/cap4_03_electroluminiscencia.mp4', poster: 'videos/cap4_03_electroluminiscencia.jpg', duracion: 55.6,
+      titulo: "4.2.2 Electroluminiscencia",
+      capitulos: [[0.0, "4.2.2 Electroluminiscencia"]] },
+    { src: 'videos/cap4_04_recombinacion_directa.mp4', poster: 'videos/cap4_04_recombinacion_directa.jpg', duracion: 326.9,
+      titulo: "4.3.1 Recombinación directa de electrones y huecos",
+      capitulos: [[0.0, "4.3.1 Recombinación directa de electrones y huecos"], [199.4, "Ejemplo 4-2: decaimiento en arseniuro de galio"]] },
+    { src: 'videos/cap4_05_recombinacion_indirecta.mp4', poster: 'videos/cap4_05_recombinacion_indirecta.jpg', duracion: 254.1,
+      titulo: "4.3.2 Recombinación indirecta y atrapamiento",
+      capitulos: [[0.0, "4.3.2 Recombinación indirecta"], [115.1, "Trampas y niveles profundos"]] },
+    { src: 'videos/cap4_06_cuasi_fermi.mp4', poster: 'videos/cap4_06_cuasi_fermi.jpg', duracion: 369.7,
+      titulo: "4.3.3 Generación en estado estable y cuasi-niveles de Fermi",
+      capitulos: [[0.0, "4.3.3 Generación en estado estable"], [116.1, "Cuasi-niveles de Fermi"], [216.3, "Ejemplo 4-3: cuasi-niveles de Fermi en silicio"]] },
+    { src: 'videos/cap4_07_fotoconductores.mp4', poster: 'videos/cap4_07_fotoconductores.jpg', duracion: 162.4,
+      titulo: "4.3.4 Fotoconductores",
+      capitulos: [[0.0, "4.3.4 Fotoconductores"]] }
+  ]);
+  registrarVideos('s08', [
+    { src: 'videos/cap4_08_difusion.mp4', poster: 'videos/cap4_08_difusion.jpg', duracion: 215.2,
+      titulo: "4.4.1 Procesos de difusión",
+      capitulos: [[0.0, "4.4.1 Procesos de difusión"], [82.6, "El flujo de difusión"]] },
+    { src: 'videos/cap4_09_deriva_difusion.mp4', poster: 'videos/cap4_09_deriva_difusion.jpg', duracion: 308.1,
+      titulo: "4.4.2 Difusión y deriva; campos internos",
+      capitulos: [[0.0, "4.4.2 Difusión y deriva"], [96.8, "El campo en el diagrama de bandas"], [140.7, "La relación de Einstein"], [235.3, "Campos internos"]] },
+    { src: 'videos/cap4_10_continuidad.mp4', poster: 'videos/cap4_10_continuidad.jpg', duracion: 111.0,
+      titulo: "4.4.3 Difusión y recombinación: ecuación de continuidad",
+      capitulos: [[0.0, "4.4.3 Ecuación de continuidad"]] },
+    { src: 'videos/cap4_11_longitud_difusion.mp4', poster: 'videos/cap4_11_longitud_difusion.jpg', duracion: 412.6,
+      titulo: "4.4.4 Inyección estable y longitud de difusión",
+      capitulos: [[0.0, "4.4.4 Inyección estable y longitud de difusión"], [155.9, "Ejemplo 4-4: inyección de huecos en una barra de silicio"]] },
+    { src: 'videos/cap4_12_haynes_shockley.mp4', poster: 'videos/cap4_12_haynes_shockley.jpg', duracion: 297.1,
+      titulo: "4.4.5 El experimento de Haynes-Shockley",
+      capitulos: [[0.0, "4.4.5 El experimento de Haynes-Shockley"], [182.4, "Ejemplo 4-5: Haynes-Shockley en germanio"]] },
+    { src: 'videos/cap4_13_gradientes_fermi.mp4', poster: 'videos/cap4_13_gradientes_fermi.jpg', duracion: 129.6,
+      titulo: "4.4.6 Gradientes en los cuasi-niveles de Fermi",
+      capitulos: [[0.0, "4.4.6 Gradientes en los cuasi-niveles de Fermi"]] },
+    { src: 'videos/cap4_14_resumen.mp4', poster: 'videos/cap4_14_resumen.jpg', duracion: 147.5,
+      titulo: "Resumen del capítulo 4",
+      capitulos: [[0.0, "Resumen del capítulo 4"]] }
+  ]);
 })();
